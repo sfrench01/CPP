@@ -1,0 +1,136 @@
+#include <iostream>
+#include <vector>
+#include <iterator>
+#include <list>
+#include <algorithm>
+#include <cctype>
+#include <numeric>
+using namespace std;
+
+int main() 
+{
+    /*
+    list<int>intList={27, 3, 3, 3, 45, 45, 12, 3, 3, 1, 1, 1};
+    ostream_iterator<int>screen(cout, " ");
+    copy(intList.begin(), intList.end(), screen);
+    cout<< endl; 
+    intList.unique();
+    copy(intList.begin(), intList.end(), screen);
+    cout << endl;
+    cout << endl;
+    cout << endl;
+    
+    int numList[] = {7, 6, 9, 1, 2, 3, 4};
+    vector<int>intVec;
+    list<int>intList1;
+    
+    copy(numList, numList+7, back_inserter(intVec));
+    copy(intVec.begin(), intVec.end(), screen);
+    cout << endl;
+    copy(numList, numList+7, front_inserter(intList1));
+    copy(intList1.begin(), intList1.end(), screen);
+    cout << endl;
+    cout << endl;
+    cout << endl;
+    
+    vector<int>vec={10,19,22,15,6,14,28,7};
+    vector<int>::iterator intItr;
+    
+    intItr = adjacent_find(vec.begin(), vec.end(), greater<int>());
+    cout << *intItr << endl;
+    cout << endl;
+    cout << endl;
+    cout << endl;
+    
+    
+    vector<char>charVec={'+','-','=','@','!','1','2','3','4','5'};
+    ostream_iterator<char>screenChar(cout, " ");
+    copy(charVec.begin(), charVec.end(), screenChar);
+    cout << endl;
+    
+    swap_ranges(charVec.begin(), charVec.begin()+4,charVec.begin()+3);
+    copy(charVec.begin(),charVec.end(), screenChar);
+    cout << endl;
+    cout << endl;
+    cout << endl;
+    
+    ostream_iterator<char>screenChar(cout, " ");
+    vector<char>charVV = {'+', '1', 'B', 'Q', '&', 'T', 'G', '#', '3', 'S'};
+    copy(charVV.begin(), charVV.end(), screenChar);
+    cout << endl;
+    
+    transform(charVV.begin(),charVV.end()-2,charVV.begin(), [](unsigned char c){return tolower(c);});
+    
+    copy(charVV.begin(), charVV.end(), screenChar);
+    cout << endl;
+    
+    cout << endl;
+    cout << endl;
+    cout << endl;
+    
+    vector<char>vec={'A','t','B','n','c','*','9','r','h','8'};
+    vector<char>::iterator lastElem;
+    copy(vec.begin(), vec.end(), screenChar);
+    cout << endl;
+    lastElem = remove_if(vec.begin(), vec.end(), [](unsigned char c) { return isdigit(c); });
+    copy(vec.begin(), lastElem, screenChar);
+    cout << endl;
+    
+    cout << endl;
+    cout << endl;
+    cout << endl;
+    
+    vector<int>intVec = {36, 22, 6, -3, -3, 45, 36, 52, 11, 2, 45, 36, 45, 30, 24, 35, 36, 18, -3, 11, 36, 11};
+    vector<int>::iterator lastElem = intVec.end();
+    ostream_iterator<int>screen(cout, " ");
+    int tempList[] = {-3, 45, 36, 11};
+    for (int i = 0; i < 4; i++) {
+      lastElem = remove_copy(intVec.begin(), lastElem, intVec.begin(), tempList[i]);
+    }
+    copy(intVec.begin(), lastElem, screen);
+    cout << endl;
+    cout << endl;
+    cout << endl;
+    
+    vector<int>intList = {3, 3, 3, 3};
+    int result = accumulate(intList.begin(), intList.end(), 729, divides<int>());
+    copy(intList.begin(), intList.end(), screen);
+    */
+    
+    ostream_iterator<int>screen(cout, " ");
+    
+    vector<int> setA = {2, 3, 4, 6, 7, 8, 9, 10, 14};
+    vector<int> setB = {2, 5, 7, 8, 10, 12, 15};
+    vector<int> setC = {2, 6, 7, 7, 11};
+    vector<int> setD = {3, 4, 5, 5, 15, 18};
+    vector<int> AunionB(12);
+    vector<int> BunionD(11);
+    vector<int>AintersectB(4);
+    vector<int>AintersectC(3);
+    vector<int>AdifferenceC(6);
+    
+    
+     
+    
+    auto it = set_union(setA.begin(), setA.end(), setB.begin(), setB.end(), AunionB.begin());
+    copy(AunionB.begin(), it, screen);
+    cout << endl;
+    it = set_union(setB.begin(), setB.end(), setD.begin(), setD.end(), BunionD.begin());
+    copy(BunionD.begin(), it, screen);
+    cout << endl;
+    it = set_intersection(setA.begin(), setA.end(), setB.begin(), setB.end(), AintersectB.begin());
+    copy(AintersectB.begin(), it, screen);
+    cout << endl;
+    it = set_intersection(setA.begin(), setA.end(), setC.begin(), setC.end(), AintersectC.begin());
+    copy(AintersectC.begin(), it, screen);
+    cout << endl;
+    it = set_difference(setA.begin(), setA.end(), setC.begin(), setC.end(), AdifferenceC.begin());
+    copy(AdifferenceC.begin(), it, screen);
+    
+    
+    
+    
+    
+    
+    
+}
